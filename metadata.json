@@ -1,0 +1,6 @@
+{
+  "name": "ELITE WARFARE",
+  "description": "Competitive 3D tactical first-person shooter with six maps, six game modes, custom weapon loadouts, live multiplayer lobbies, AI bots, and full mobile touch controls.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
