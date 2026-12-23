@@ -533,6 +533,34 @@ export default function App() {
                 </button>
               </div>
 
+              {/* Quick Join Friend by Room Code right from Main Menu */}
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  if (!wsConnected || !roomCodeInput.trim()) return;
+                  clickSound();
+                  netRef.current?.joinRoom(roomCodeInput);
+                }}
+                className="flex items-center gap-2"
+              >
+                <input
+                  value={roomCodeInput}
+                  onChange={(e) => setRoomCodeInput(e.target.value.toUpperCase())}
+                  placeholder="Room Code: EW-XXXX"
+                  className="flex-1 min-h-[42px] rounded-lg bg-[#11161d]/90 border border-white/15 px-3 text-sm font-mono-num text-white uppercase tracking-wider focus:outline-none focus:border-sky-400"
+                />
+                <button
+                  type="submit"
+                  disabled={!wsConnected || !roomCodeInput.trim()}
+                  className="min-h-[42px] px-5 rounded-lg bg-sky-500 text-slate-950 font-display text-lg font-bold tracking-wider hover:bg-sky-400 disabled:opacity-40 transition-colors shrink-0"
+                >
+                  JOIN
+                </button>
+              </form>
+              {roomError && screen === 'menu' && (
+                <p className="text-xs text-red-400 -mt-3">{roomError}</p>
+              )}
+
               {/* Complete Navigation Grid */}
               <nav className="grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-1.5 pt-2 border-t border-white/10 text-sm">
                 {[
@@ -605,7 +633,54 @@ export default function App() {
             </span>
           </div>
 
-          <div className="flex-1 overflow-y-auto ew-scroll p-5 sm:p-8 max-w-7xl w-full mx-auto space-y-7">
+          <div className="flex-1 overflow-y-auto ew-scroll p-5 sm:p-8 max-w-7xl w-full mx-auto space-y-6">
+            {/* Quick Create or Join Multiplayer Lobby (prominent at the top — zero scrolling needed) */}
+            <section className="p-4 rounded-xl bg-[#11161d] border border-sky-500/35 flex flex-col lg:flex-row lg:items-center gap-3">
+              <div className="flex-1 min-w-0">
+                <h3 className="text-sm font-semibold text-white">Online Multiplayer — Create or Join Room</h3>
+                <p className="text-xs text-slate-400 mt-0.5">
+                  Tap <span className="text-amber-300 font-semibold">Create Lobby</span> to get a code, or paste a friend&apos;s <span className="font-mono-num text-amber-300">EW-XXXX</span> code to join.
+                </p>
+                {roomError && <p className="text-xs text-red-400 mt-1">{roomError}</p>}
+              </div>
+              <div className="flex flex-col sm:flex-row gap-2 w-full lg:w-auto">
+                <button
+                  type="button"
+                  disabled={!wsConnected}
+                  onClick={() => {
+                    clickSound();
+                    netRef.current?.createRoom(selectedMode, selectedMap, true);
+                  }}
+                  className="min-h-[44px] px-5 rounded-lg bg-amber-500 text-slate-950 font-semibold text-sm hover:bg-amber-400 disabled:opacity-40 shrink-0"
+                >
+                  Create Lobby
+                </button>
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    if (!wsConnected || !roomCodeInput.trim()) return;
+                    clickSound();
+                    netRef.current?.joinRoom(roomCodeInput);
+                  }}
+                  className="flex gap-2 flex-1 sm:flex-initial"
+                >
+                  <input
+                    value={roomCodeInput}
+                    onChange={(e) => setRoomCodeInput(e.target.value.toUpperCase())}
+                    placeholder="EW-XXXX"
+                    className="flex-1 sm:w-36 min-h-[44px] rounded-lg bg-[#090c10] border border-white/15 px-3 text-sm font-mono-num text-white uppercase tracking-wider focus:outline-none focus:border-sky-400"
+                  />
+                  <button
+                    type="submit"
+                    disabled={!wsConnected || !roomCodeInput.trim()}
+                    className="min-h-[44px] px-6 rounded-lg bg-sky-500 text-slate-950 font-semibold text-sm hover:bg-sky-400 disabled:opacity-40 shrink-0"
+                  >
+                    Join
+                  </button>
+                </form>
+              </div>
+            </section>
+
             {/* Step 1: Game Modes */}
             <section>
               <h3 className="text-sm font-semibold text-white mb-3">1. Select Game Mode</h3>
